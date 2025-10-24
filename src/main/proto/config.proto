@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "com.testmod";
+option java_outer_classname = "Notification";
+
+service Sender{
+  rpc SendMessage (Message) returns (Response){}
+}
+
+message Message {
+  string text = 1;
+}
+
+message Response {
+  int64 id = 1;
+  string uuid = 2 ;
+  string text = 3;
+}
